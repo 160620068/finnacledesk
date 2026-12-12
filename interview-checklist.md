@@ -36,10 +36,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Mod 1:- Our application consists of a chat interface, backend server, handler and gemini api. Each component has a seperate responsibility, making application easier to understand, maintain and debug
-2.
+2. Mod 2:- The AI uses relevant information from the finance handbook to answer questions. The found_rule_ids() function check whether the cited rules were actually retrieved from notebook. This prevent fake rule IDs like FIN-099 from appearing as source.
 3.
 4. Mod 1:- We retry the api call a maximum of three times, with waiting period of 1 and 2 seconds. If all attempts fail, the handler displays a friendly error message instead of crashing the application
 5. Mod 1:- We send the user's question to gemini and use fictional company data to protect privacy. Api keys are stored securely in the .env file and are never sent to the model
-6.
+6. Mod 1:- We use Chrome DB to store handbook passages as vector. Cosine similarity helps find passages that are most relevant to the employess question. This allows us to search based on meaning rather than just matching keywords.
 7. Mod 1:- The cost depends on the input and output tokens consumed. During testing, one response used 81 tokens and took 1.83 seconds. We use LangSmith to monitor actual usage and cost
 8. Mod 1:- I implemented the gemini integration using kiro and the provided starter code. I reviewed the requirements, verified kiro's suggestions, tested the implementation and committed the completed module using git.
+Mod 2:- In Mod 2 i worked on handbook indexing, similarity search and rule id validation using kiro. I verified the requirements before implementation and checked the results through testing. Finally i committed the changes, created module 2 tag and pushed everything to github.
