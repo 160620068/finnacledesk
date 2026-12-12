@@ -1,6 +1,6 @@
 # G.U.I.D.E. State
 
-**Current stage:** Finish
+**Current stage:** Complete
 
 ## Stages completed
 - ✓ Start
@@ -8,6 +8,7 @@
 - ✓ Execution Plan
 - ✓ Code Generation Plan
 - ✓ Code and Test Run
+- ✓ Finish
 
-## Next step
-Check for keys in staged files, then commit.
+## Module 2 Summary
+Implemented retrieval-augmented generation (RAG) over the Finance handbook. The desk now answers questions from the handbook with verified citations, preventing hallucinated rule IDs.

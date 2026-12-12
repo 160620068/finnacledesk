@@ -107,3 +107,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 2: answers from the handbook"."
 **Done:** Implemented all three functions (split_into_rules, search, found_rule_ids), ran all tests successfully, wrote test report
 **Decision:** Code and tests complete - ready for Finish stage
+
+## Finish, 2026-12-12T17:15:32Z
+**Student said:** "Please commit with the message "Module 2: answers from the handbook"."
+**Done:** Updated guide-state.md and audit.md, staged all changes, verified no keys present, committed with message "Module 2: answers from the handbook" - commit 4e755ea
+**Decision:** Module 2 complete and committed
