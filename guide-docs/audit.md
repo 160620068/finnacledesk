@@ -159,3 +159,8 @@ Plz take all this and proceed with next part"
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3b: the guard and the agent\"."
 **Done:** Implemented guard.py with regex-based staff ID detection and agent.py with LangGraph StateGraph. All tests pass: 12 unit tests, 3 manual tests with correct output, check.py shows 8/8 PASS.
 **Decision:** Code and testing complete - moving to Finish
+
+## Finish, 2026-12-13T13:10:31Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3b: the guard and the agent\"."
+**Done:** Updated guide-state.md and audit.md. Staged 9 files (guard.py, agent.py, 7 guide-docs files). Key check found no keys. Committed with message "Module 3b: the guard and the agent" (commit 5a5edb5).
+**Decision:** Module 3b complete
