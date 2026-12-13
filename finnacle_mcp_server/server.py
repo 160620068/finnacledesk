@@ -5,6 +5,7 @@ the tool's name, its description (the docstring) and its inputs (the parameters)
 so write the description for the model: what the tool returns, and in what format.
 """
 
+import csv
 import json
 import logging
 from typing import Annotated
@@ -52,3 +53,56 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Input: None. The tool takes no parameters.
+    
+    Returns: a JSON array of expense claims for the authenticated employee, sorted by expense_date 
+    descending (newest first). Each claim has these fields:
+    - claim_id: the claim identifier (e.g., "EXP-0033")
+    - employee_id: the employee who filed the claim
+    - expense_date: date of the expense in YYYY-MM-DD format
+    - vendor: where the expense was incurred
+    - category: expense category (e.g., "meal", "local_conveyance", "client_entertainment")
+    - amount: expense amount in rupees (numeric)
+    - status: approval status (e.g., "pending", "approved")
+    - decided_by: who approved/rejected the claim (may be empty for pending claims)
+    - submitted_on: date the claim was submitted in YYYY-MM-DD format
+    
+    Returns only the claims belonging to the authenticated employee. If the employee has no claims,
+    returns an empty array.
+    """
+    # Step 4: Check for authenticated asker
+    asker_id = asker_id_from(ctx)
+    if asker_id is None:
+        raise ValueError("Authentication required: Missing asker_id in request metadata")
+    
+    # Step 5: Log the tool call
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    
+    # Step 6: Read and filter the claims CSV
+    claims = []
+    with open("data/expense_claims.csv", "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if row["employee_id"] == asker_id:
+                # Step 7: Convert amount to int (whole rupees)
+                claim = dict(row)
+                claim["amount"] = int(claim["amount"])
+                claims.append(claim)
+    
+    # Step 7: Sort by expense_date descending (newest first)
+    claims = sorted(claims, key=lambda c: c["expense_date"], reverse=True)
+    
+    # Step 8: Return JSON
+    return json.dumps(claims, ensure_ascii=False)
+
