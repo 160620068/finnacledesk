@@ -126,3 +126,10 @@ I have provided all the answer now plz proceed ahead"
 **Done:** Implemented all four functions in links.py: sign() with HMAC-SHA256, make_token() joining parts with signature, check_token() with regex validation and hmac.compare_digest(), record_decision() with guarded UPDATE. All tests pass: Module 5 (9/9), full suite (59/59), approvals.py commands work correctly (first click records, second reports already recorded), check.py passes (9/9).
 
 **Decision:** Code and test run complete. All success criteria met. Moving to Finish stage.
+
+## Finish, 2026-12-14T10:47:48Z
+**Student said:** (Approved to proceed to commit after done checks completed)
+
+**Done:** Updated guide-state.md and audit.md. Staged all files with `git add -A`. Key check with `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` found no keys (exit code 1, no matches). Verified `data/approval.key` is in .gitignore with `git check-ignore data/approval.key` (prints: data/approval.key). Committed with message "Module 5: the manager decides" (8 files changed, 619 insertions). Working tree is clean.
+
+**Decision:** Module 5 complete.

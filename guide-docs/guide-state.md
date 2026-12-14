@@ -1,7 +1,8 @@
 # Module 5 Guide State
 
-**Current stage:** Finish - preparing commit
+**Current stage:** Complete ✓
 **Started:** 2026-12-14T09:50:57Z
+**Completed:** 2026-12-14T10:47:48Z
 
 ## Stages completed
 - Start
@@ -12,6 +13,7 @@
 - Code implementation complete
 - All tests passing
 - Student done checks completed
+- Finish and commit complete
 
-## Next stage
-- Commit and module complete
+## Module 5 Summary
+Implemented four functions in `links.py` for signed approval links with HMAC-SHA256 signatures and "first click wins" logic. All security requirements met: constant-time signature comparison, atomic UPDATE for race condition prevention, secret key security maintained.
